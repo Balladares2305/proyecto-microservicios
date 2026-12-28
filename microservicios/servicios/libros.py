@@ -7,9 +7,11 @@ from urllib.parse import parse_qs, urlsplit
 from comun import DATA_DIR, ManejadorJSON, conectar, fecha_actual, servir
 
 
+# Base de datos propia del catálogo de libros.
 BASE_DATOS = DATA_DIR / "libros.sqlite"
 
 
+# Creación inicial de la tabla de libros.
 def inicializar():
     with conectar(BASE_DATOS) as conexion:
         conexion.execute(
@@ -24,6 +26,7 @@ def inicializar():
         )
 
 
+# Endpoints del catálogo y control de disponibilidad.
 class LibrosAPI(ManejadorJSON):
     """Endpoints del catálogo y operaciones internas de reserva/devolución."""
 
@@ -140,6 +143,7 @@ class LibrosAPI(ManejadorJSON):
         self.ruta_no_encontrada()
 
 
+# Inicialización y arranque del servicio.
 def main():
     inicializar()
     servir(LibrosAPI, int(os.environ.get("LIBROS_PORT", "8002")))

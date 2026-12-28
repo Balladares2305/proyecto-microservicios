@@ -10,11 +10,13 @@ from urllib.parse import urlsplit
 from comun import DATA_DIR, ManejadorJSON, conectar, fecha_actual, servir
 
 
+# Base de datos de préstamos y direcciones de las API relacionadas.
 BASE_DATOS = DATA_DIR / "prestamos.sqlite"
 USUARIOS_URL = os.environ.get("USUARIOS_URL", "http://127.0.0.1:8001")
 LIBROS_URL = os.environ.get("LIBROS_URL", "http://127.0.0.1:8002")
 
 
+# Creación inicial de la tabla de préstamos.
 def inicializar():
     with conectar(BASE_DATOS) as conexion:
         conexion.execute(
@@ -30,6 +32,7 @@ def inicializar():
         )
 
 
+# Comunicación HTTP con los microservicios de Usuarios y Libros.
 def solicitud_servicio(url, metodo="GET"):
     """Consulta una API hermana y conserva el código HTTP del servicio remoto."""
     solicitud = urllib.request.Request(
@@ -51,6 +54,7 @@ def solicitud_servicio(url, metodo="GET"):
         raise ConnectionError("No fue posible comunicarse con un microservicio.") from error
 
 
+# Endpoints e integración del servicio de préstamos.
 class PrestamosAPI(ManejadorJSON):
     """Valida usuario y libro mediante sus APIs antes de registrar el préstamo."""
 
@@ -188,6 +192,7 @@ class PrestamosAPI(ManejadorJSON):
         self.responder(200, dict(actualizado))
 
 
+# Inicialización y arranque del servicio.
 def main():
     inicializar()
     servir(PrestamosAPI, int(os.environ.get("PRESTAMOS_PORT", "8003")))

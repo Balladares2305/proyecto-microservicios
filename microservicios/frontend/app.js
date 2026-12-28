@@ -5,9 +5,11 @@ const API = {
   prestamos: "http://127.0.0.1:8003/api/prestamos",
 };
 
+// Referencias del DOM y estado de las notificaciones.
 const $ = (selector) => document.querySelector(selector);
 let toastTimer;
 
+// Comunicación con los microservicios.
 async function llamarApi(url, opciones = {}) {
   const respuesta = await fetch(url, {
     ...opciones,
@@ -18,6 +20,7 @@ async function llamarApi(url, opciones = {}) {
   return datos;
 }
 
+// Notificaciones y utilidades para construir la interfaz.
 function mostrarMensaje(mensaje, error = false) {
   const toast = $("#toast");
   toast.hidden = false;
@@ -48,6 +51,7 @@ function cargarOpciones(select, elementos, propiedad, vacio) {
   }
 }
 
+// Renderizado de usuarios.
 function renderizarUsuarios(usuarios) {
   const lista = $("#users-list");
   lista.replaceChildren();
@@ -63,6 +67,7 @@ function renderizarUsuarios(usuarios) {
   cargarOpciones($("#loan-user"), usuarios, "nombre", "Registra un usuario primero");
 }
 
+// Renderizado del inventario de libros.
 function renderizarLibros(libros) {
   const lista = $("#books-list");
   lista.replaceChildren();
@@ -80,6 +85,7 @@ function renderizarLibros(libros) {
   cargarOpciones($("#loan-book"), libros.filter((libro) => libro.disponible), "titulo", "No hay libros disponibles");
 }
 
+// Renderizado del historial de préstamos.
 function renderizarPrestamos(prestamos) {
   const cuerpo = $("#loans-list");
   cuerpo.replaceChildren();
@@ -107,6 +113,7 @@ function renderizarPrestamos(prestamos) {
   }
 }
 
+// Consulta los servicios y actualiza la vista.
 async function actualizarVista() {
   const indicador = $("#connection");
   indicador.textContent = "Consultando servicios…";
@@ -128,6 +135,7 @@ async function actualizarVista() {
   }
 }
 
+// Envío de formularios y registro de préstamos.
 async function enviarFormulario(formulario, url, exito, convertir = (datos) => datos) {
   try {
     const datos = Object.fromEntries(new FormData(formulario));
@@ -143,6 +151,7 @@ async function enviarFormulario(formulario, url, exito, convertir = (datos) => d
   }
 }
 
+// Devolución de libros prestados.
 async function devolverPrestamo(id) {
   try {
     await llamarApi(`${API.prestamos}/${id}`, { method: "POST", body: "{}" });
@@ -153,6 +162,7 @@ async function devolverPrestamo(id) {
   }
 }
 
+// Eventos de los formularios y controles.
 $("#user-form").addEventListener("submit", (evento) => {
   evento.preventDefault();
   enviarFormulario(evento.currentTarget, API.usuarios, "Usuario registrado.");

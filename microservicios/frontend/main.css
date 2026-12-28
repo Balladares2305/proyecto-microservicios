@@ -1,3 +1,4 @@
+/* Variables y estilos base */
 :root {
   color-scheme: light;
   --ink: #20251f;
@@ -13,12 +14,16 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--ink); }
 button, input, select { font: inherit; }
+
+/* Encabezado de la aplicación */
 .topbar { height: 80px; padding: 0 max(calc((100vw - 1120px) / 2), 24px); display: flex; align-items: center; gap: 13px; border-bottom: 1px solid var(--line); background: #ffffffd9; }
 .logo { width: 39px; height: 39px; display: grid; place-items: center; background: var(--accent); font-size: 21px; font-weight: 850; }
 .brand small, .panel-header small { color: var(--muted); font-size: 8px; font-weight: 800; letter-spacing: .14em; }
 .brand h1 { margin: 2px 0 0; font-size: 17px; letter-spacing: -.04em; }
 .brand h1 span { color: var(--muted); font-weight: 450; }
 .refresh { margin-left: auto; padding: 9px 12px; border: 1px solid var(--line); background: white; cursor: pointer; font-size: 12px; }
+
+/* Presentación y conexión con las API */
 .container { width: min(1120px, calc(100% - 40px)); margin: auto; }
 .intro { padding: 50px 0 31px; }
 .eyebrow { color: var(--green); font-size: 8px; font-weight: 800; letter-spacing: .15em; }
@@ -29,6 +34,8 @@ button, input, select { font: inherit; }
 .connection::before { content: ""; width: 7px; height: 7px; margin-right: 7px; display: inline-block; border-radius: 50%; background: #dfa330; }
 .connection.online { color: var(--green); }
 .connection.online::before { background: #66a66c; }
+
+/* Paneles de usuarios y libros */
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; align-items: start; }
 .panel { min-width: 0; padding: 22px; border: 1px solid var(--line); background: var(--white); }
 .panel-header { margin-bottom: 20px; display: flex; align-items: center; gap: 11px; }
@@ -44,6 +51,8 @@ form input:focus, form select:focus { border-color: #839e53; box-shadow: 0 0 0 3
 .button:hover { background: #aeca60; }
 .button.dark { background: var(--ink); color: white; }
 .button.dark:hover { background: #39443a; }
+
+/* Listas de usuarios y libros */
 .list-heading { margin-top: 24px; padding-top: 13px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); }
 .list-heading h3 { margin: 0; font-size: 11px; }
 .list-heading > span { min-width: 22px; padding: 4px 6px; background: #f0f3e9; color: var(--green); font-size: 9px; text-align: center; }
@@ -54,6 +63,8 @@ form input:focus, form select:focus { border-color: #839e53; box-shadow: 0 0 0 3
 .simple-list li span { color: var(--muted); font-size: 9px; }
 .simple-list .available { color: var(--green); white-space: nowrap; }
 .simple-list .unavailable { color: #a15c4e; white-space: nowrap; }
+
+/* Registro e historial de préstamos */
 .loans { grid-column: 1 / -1; }
 .hint { margin: -9px 0 14px 42px; color: var(--muted); font-size: 11px; line-height: 1.6; }
 .loan-form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 0 12px; align-items: end; }
@@ -68,10 +79,13 @@ td:first-child span { color: var(--muted); }
 .badge.devuelto { color: var(--muted); }
 .return-button { padding: 5px 7px; border: 1px solid var(--line); background: white; cursor: pointer; font-size: 9px; }
 .empty { margin: 16px 8px; color: var(--muted); font-size: 11px; }
+
+/* Mensajes y pie de página */
 .toast { position: fixed; right: 20px; bottom: 18px; max-width: min(420px, calc(100% - 40px)); padding: 13px 17px; background: var(--green); color: white; font-size: 12px; box-shadow: 0 8px 28px #0002; }
 .toast.error { background: #a34235; }
 footer { max-width: 1120px; min-height: 68px; margin: 35px auto 0; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); color: var(--muted); font-size: 8px; font-weight: 750; letter-spacing: .1em; }
 
+/* Adaptación a pantallas pequeñas */
 @media (max-width: 660px) {
   .topbar { height: 70px; padding: 0 16px; }
   .refresh span { display: none; }

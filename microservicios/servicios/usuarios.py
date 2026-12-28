@@ -8,9 +8,11 @@ from urllib.parse import urlsplit
 from comun import DATA_DIR, ManejadorJSON, conectar, fecha_actual, servir
 
 
+# Base de datos propia del servicio de usuarios.
 BASE_DATOS = DATA_DIR / "usuarios.sqlite"
 
 
+# Creación inicial de la tabla de usuarios.
 def inicializar():
     with conectar(BASE_DATOS) as conexion:
         conexion.execute(
@@ -23,6 +25,7 @@ def inicializar():
         )
 
 
+# Endpoints para consultar y registrar usuarios.
 class UsuariosAPI(ManejadorJSON):
     """Endpoints GET /api/usuarios y POST /api/usuarios."""
 
@@ -92,6 +95,7 @@ class UsuariosAPI(ManejadorJSON):
         self.responder(201, dict(usuario))
 
 
+# Inicialización y arranque del servicio.
 def main():
     inicializar()
     servir(UsuariosAPI, int(os.environ.get("USUARIOS_PORT", "8001")))

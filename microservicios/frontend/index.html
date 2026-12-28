@@ -9,6 +9,7 @@
     <script src="app.js" defer></script>
   </head>
   <body>
+    <!-- Encabezado y controles principales -->
     <header class="topbar">
       <div class="logo" aria-hidden="true">UTM</div>
       <div class="brand"><small>APLICACIÓN WEB · API REST</small><h1>Biblioteca <span>distribuida</span></h1></div>
@@ -16,6 +17,7 @@
     </header>
 
     <main class="container">
+      <!-- Presentación del sistema y estado de conexión -->
       <section class="intro">
         <h2>UNIVERSIDAD TÈCNICA DE MANABÌ<br><span>PRESENTACION DE TRES MICROSERVICIOS</span></h2>
         <h2>Todo conectado.<br><span>Cada dato en su lugar.</span></h2>
@@ -24,6 +26,7 @@
       </section>
 
       <section class="grid" aria-label="Administración de la biblioteca">
+        <!-- Gestión de usuarios -->
         <article class="panel">
           <div class="panel-header"><span class="step">01</span><div><small>MICROSERVICIO DE USUARIOS</small><h2>Usuarios</h2></div></div>
           <form id="user-form">
@@ -35,6 +38,7 @@
           <ul class="simple-list" id="users-list" aria-live="polite"></ul>
         </article>
 
+        <!-- Gestión del inventario de libros -->
         <article class="panel">
           <div class="panel-header"><span class="step">02</span><div><small>MICROSERVICIO DE LIBROS</small><h2>Libros</h2></div></div>
           <form id="book-form">
@@ -49,6 +53,7 @@
           <ul class="simple-list" id="books-list" aria-live="polite"></ul>
         </article>
 
+        <!-- Registro e historial de préstamos -->
         <article class="panel loans">
           <div class="panel-header"><span class="step">03</span><div><small>MICROSERVICIO DE PRÉSTAMOS</small><h2>Préstamos e historial</h2></div></div>
           <p class="hint">Antes de registrar, Préstamos consulta Usuarios y reserva el ejemplar en Libros.</p>
@@ -62,9 +67,12 @@
             <p class="empty" id="empty">Todavía no hay préstamos registrados.</p></div>
         </article>
       </section>
+
+      <!-- Mensajes de confirmación y error -->
       <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
     </main>
 
+    <!-- Pie de página institucional -->
     <footer><span>ARQUITECTURA DE MICROSERVICIOS UNIVERSIDAD TECNICA DE MANABÍ</span><span>Usuarios · Libros · Préstamos</span></footer>
   </body>
 </html>

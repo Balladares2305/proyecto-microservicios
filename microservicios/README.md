@@ -36,11 +36,11 @@ Préstamos comprueba al usuario en la API de Usuarios y solicita a Libros una re
 
 | Integrante | Aporte realizado |
 | --- | --- |
-| Danny Balladares | Microservicio de Usuarios y persistencia |
-| Ginger Ortega | Microservicio de Libros y disponibilidad |
-| Diana Acuña | Microservicio de Préstamos e integración entre servicios |
-| Jhon Macias | Pruebas y documentación |
-| Domenic Pazmiño | Participante |
+| Danny Balladares | Creación y configuración de la página web |
+| Ginger Ortega | Microservicio de Usuarios y persistencia |
+| Diana Acuña | Microservicio de Libros y disponibilidad |
+| Jhon Macias | Microservicio de Préstamos e integración entre servicios |
+| Domenic Pazmiño | Pruebas y documentación |
 
 ## Repositorio compartido
 

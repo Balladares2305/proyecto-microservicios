@@ -7,9 +7,11 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 
+# Directorio compartido para los archivos de base de datos.
 DATA_DIR = Path(__file__).resolve().parent.parent / "datos"
 
 
+# Conexión SQLite y fecha UTC para los registros.
 def conectar(ruta_db):
     """Crea una conexión independiente y devuelve filas accesibles por nombre."""
     DATA_DIR.mkdir(parents=True, exist_ok=True)
@@ -22,6 +24,7 @@ def fecha_actual():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
+# Manejador HTTP con respuestas JSON y soporte para solicitudes del frontend.
 class ManejadorJSON(BaseHTTPRequestHandler):
     """Centraliza el formato JSON y permite llamadas desde el frontend local."""
 
@@ -60,6 +63,7 @@ class ManejadorJSON(BaseHTTPRequestHandler):
         print("%s - %s" % (self.address_string(), formato % args))
 
 
+# Ciclo de vida del servidor HTTP de cada servicio.
 def servir(manejador, puerto):
     servidor = ThreadingHTTPServer(("127.0.0.1", puerto), manejador)
     print("API disponible en http://127.0.0.1:%s" % puerto, flush=True)

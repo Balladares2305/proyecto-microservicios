@@ -10,11 +10,13 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 
+# Rutas y servicios que se inician con la aplicación.
 ROOT = Path(__file__).resolve().parent
 FRONTEND = ROOT / "frontend"
 SERVICE_FILES = ("usuarios.py", "libros.py", "prestamos.py")
 
 
+# Comprobación de disponibilidad de los microservicios.
 def wait_for_service(processes, url):
     """Espera a que un microservicio responda o informa si no pudo iniciar."""
     deadline = time.monotonic() + 10
@@ -30,6 +32,7 @@ def wait_for_service(processes, url):
     raise RuntimeError("Tiempo agotado esperando el servicio " + url)
 
 
+# Inicio del backend, el frontend y cierre ordenado de procesos.
 def main():
     ports = {
         "USUARIOS_PORT": os.environ.get("USUARIOS_PORT", "8001"),
